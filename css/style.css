@@ -1,0 +1,1468 @@
+/* ==========================================================================
+   AlphaPhoenix Media — Main Stylesheet
+   Visual Direction: Dark cyberpunk, black primary background, neon red &
+   burgundy accents, neon blue/cyan for Carley, neon yellow for key buttons.
+   ========================================================================== */
+
+/* Optional local Airstrike font: place airstrike.ttf in assets/fonts/ */
+@font-face {
+  font-family: "Airstrike";
+  src: url("../assets/fonts/airstrike.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core Visual Design System Palette */
+  --bg-black: #050509;
+  --surface-panel: rgba(11, 12, 18, 0.86);
+  --surface-card: rgba(18, 20, 30, 0.92);
+  --surface-card-soft: rgba(25, 27, 40, 0.78);
+
+  --neon-red: #ff1744;
+  --burgundy: #7a0c24;
+  --neon-blue: #00b8ff;
+  --neon-cyan: #2ef2e2;
+  --neon-yellow: #ffe600;
+
+  --text-main: #f4f6fb;
+  --text-muted: #b4bdd1;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-display: "Airstrike", "Arial Black", Impact, sans-serif;
+  --font-body: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+
+  /* Radii & Spacing */
+  --radius-stage: 22px;
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --max-width: 1120px;
+}
+
+/* Basic Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-black);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  overflow-x: hidden;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+h1,
+h2,
+h3,
+.brand-title,
+.brand-subtitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+}
+
+code {
+  font-family: Consolas, Monaco, monospace;
+  font-size: 0.9em;
+  color: var(--neon-cyan);
+}
+
+/* ==========================================================================
+   Changing Cinematic Backgrounds & Smooth Crossfade Slideshow
+   Automatically loads images from assets/backgrounds/ when added, while
+   showing rich cyberpunk neon gradients right out of the box.
+   ========================================================================== */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--bg-black);
+  overflow: hidden;
+}
+
+.bg-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+/* Default Nighttime Urban Cyberpunk Environment */
+.bg-slide-default {
+  background-image:
+    linear-gradient(180deg, rgba(5, 5, 9, 0.64), rgba(5, 5, 9, 0.86)),
+    url("../assets/backgrounds/chicago-night.jpg"),
+    radial-gradient(circle at 18% 18%, rgba(255, 23, 68, 0.36), transparent 48%),
+    radial-gradient(circle at 82% 78%, rgba(122, 12, 36, 0.58), transparent 52%),
+    linear-gradient(135deg, #050509 0%, #15060c 55%, #060913 100%);
+}
+
+/* Carley Mitchell — Neon Blue City Environment */
+.bg-slide-carley {
+  background-image:
+    linear-gradient(180deg, rgba(4, 9, 18, 0.62), rgba(4, 7, 14, 0.86)),
+    url("../assets/backgrounds/neon-blue-city.jpg"),
+    radial-gradient(circle at 22% 20%, rgba(0, 184, 255, 0.42), transparent 50%),
+    radial-gradient(circle at 80% 75%, rgba(46, 242, 226, 0.28), transparent 50%),
+    linear-gradient(135deg, #030712 0%, #06182c 55%, #040814 100%);
+}
+
+/* Cars — Ferrari Neon Red & Burgundy Environment */
+.bg-slide-ferrari {
+  background-image:
+    linear-gradient(180deg, rgba(10, 4, 7, 0.62), rgba(5, 5, 9, 0.86)),
+    url("../assets/backgrounds/ferrari-neon.jpg"),
+    radial-gradient(circle at 25% 25%, rgba(255, 23, 68, 0.48), transparent 52%),
+    radial-gradient(circle at 78% 72%, rgba(122, 12, 36, 0.68), transparent 55%),
+    linear-gradient(135deg, #090306 0%, #24060f 55%, #07050a 100%);
+}
+
+/* Cars — Camaro Neon Yellow & Cyan Environment */
+.bg-slide-camaro {
+  background-image:
+    linear-gradient(180deg, rgba(8, 8, 6, 0.64), rgba(5, 5, 9, 0.86)),
+    url("../assets/backgrounds/camaro-neon.jpg"),
+    radial-gradient(circle at 25% 25%, rgba(255, 230, 0, 0.3), transparent 50%),
+    radial-gradient(circle at 78% 74%, rgba(0, 184, 255, 0.34), transparent 52%),
+    linear-gradient(135deg, #070709 0%, #1d1a07 52%, #06131c 100%);
+}
+
+body[data-theme="default"] .bg-slide-default,
+body[data-theme="carley"] .bg-slide-carley,
+body[data-theme="ferrari"] .bg-slide-ferrari,
+body[data-theme="camaro"] .bg-slide-camaro {
+  opacity: 1;
+}
+
+/* Subtle cyberpunk grid overlay for depth */
+.bg-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 42px 42px;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Page Shell, Header & Top Navigation (Desktop + iPhone)
+   ========================================================================== */
+.site-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 16px 0 12px;
+  background: linear-gradient(180deg, rgba(5, 5, 9, 0.95) 75%, rgba(5, 5, 9, 0));
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 18px;
+  background: rgba(10, 11, 17, 0.9);
+  border: 1px solid rgba(255, 23, 68, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(255, 23, 68, 0.16);
+}
+
+body[data-theme="carley"] .header-inner {
+  border-color: rgba(0, 184, 255, 0.6);
+  box-shadow: 0 0 22px rgba(0, 184, 255, 0.22);
+}
+
+.brand-link {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  color: var(--neon-blue);
+  text-shadow: 0 0 10px rgba(255, 23, 68, 0.85);
+}
+
+.brand-subtitle {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--neon-yellow);
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 8px 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--text-main);
+  background-color: rgba(255, 255, 255, 0.06);
+  outline: none;
+}
+
+/* Underlined active state directly matching the hand-drawn sketches */
+.nav-link.is-active {
+  color: var(--neon-yellow);
+  border-bottom-color: var(--neon-yellow);
+  text-shadow: 0 0 10px rgba(255, 230, 0, 0.45);
+}
+
+body[data-theme="carley"] .nav-link.is-active {
+  color: var(--neon-cyan);
+  border-bottom-color: var(--neon-cyan);
+  text-shadow: 0 0 10px rgba(46, 242, 226, 0.55);
+}
+
+/* Mobile Toggle Button (hidden on desktop) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  background: rgba(255, 230, 0, 0.1);
+  border: 1px solid var(--neon-yellow);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--neon-yellow);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Main Rounded Stage Container & Shared UI Components
+   ========================================================================== */
+.main-stage {
+  flex: 1;
+  padding: 12px 0 28px;
+}
+
+.page-section {
+  animation: fadeSlideIn 0.28s ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Rounded content box drawn across every sketch */
+.stage-panel {
+  background: var(--surface-panel);
+  border: 1.5px solid rgba(255, 23, 68, 0.5);
+  border-radius: var(--radius-stage);
+  padding: 28px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.65),
+    inset 0 0 24px rgba(122, 12, 36, 0.2);
+}
+
+.stage-panel.theme-carley {
+  border-color: rgba(0, 184, 255, 0.72);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.68),
+    0 0 28px rgba(0, 184, 255, 0.18),
+    inset 0 0 26px rgba(0, 184, 255, 0.14);
+}
+
+.section-header {
+  margin-bottom: 22px;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  margin-top: 6px;
+}
+
+.section-intro {
+  margin-top: 8px;
+  color: var(--text-muted);
+  max-width: 65ch;
+}
+
+.eyebrow-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  background: rgba(122, 12, 36, 0.45);
+  border: 1px solid var(--neon-red);
+  color: var(--text-main);
+}
+
+.badge-blue {
+  background: rgba(0, 184, 255, 0.16);
+  border-color: var(--neon-blue);
+  color: var(--neon-cyan);
+}
+
+.badge-red {
+  background: rgba(255, 23, 68, 0.18);
+  border-color: var(--neon-red);
+}
+
+.badge-yellow {
+  background: rgba(255, 230, 0, 0.14);
+  border-color: var(--neon-yellow);
+  color: var(--neon-yellow);
+}
+
+/* Cyberpunk Buttons (from Visual Design System PDF) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-small {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 0.78rem;
+}
+
+.btn-yellow {
+  background-color: var(--neon-yellow);
+  color: #08080c;
+  border-color: var(--neon-yellow);
+  box-shadow: 0 0 16px rgba(255, 230, 0, 0.35);
+}
+
+.btn-yellow:hover {
+  box-shadow: 0 0 24px rgba(255, 230, 0, 0.6);
+}
+
+.btn-red {
+  background-color: rgba(122, 12, 36, 0.75);
+  color: var(--text-main);
+  border-color: var(--neon-red);
+  box-shadow: 0 0 14px rgba(255, 23, 68, 0.28);
+}
+
+.btn-red:hover,
+.btn-red.is-selected {
+  background-color: var(--neon-red);
+  box-shadow: 0 0 20px rgba(255, 23, 68, 0.55);
+}
+
+.btn-cyan {
+  background-color: rgba(0, 184, 255, 0.15);
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 14px rgba(46, 242, 226, 0.22);
+}
+
+.btn-cyan:hover {
+  background-color: rgba(0, 184, 255, 0.28);
+  box-shadow: 0 0 20px rgba(46, 242, 226, 0.45);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+}
+
+.btn-outline:hover {
+  color: var(--text-main);
+  border-color: var(--neon-yellow);
+}
+
+/* Styled Placeholder Boxes (No Generated Images) */
+.placeholder-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  border: 1.5px dashed rgba(255, 23, 68, 0.55);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.025),
+      rgba(255, 255, 255, 0.025) 12px,
+      transparent 12px,
+      transparent 24px
+    ),
+    var(--surface-card);
+}
+
+.placeholder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.placeholder-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 23, 68, 0.2);
+  border: 1px solid var(--neon-red);
+  color: var(--text-main);
+}
+
+.tag-blue {
+  background: rgba(0, 184, 255, 0.18);
+  border-color: var(--neon-blue);
+  color: var(--neon-cyan);
+}
+
+.tag-yellow {
+  background: rgba(255, 230, 0, 0.16);
+  border-color: var(--neon-yellow);
+  color: var(--neon-yellow);
+}
+
+.placeholder-name {
+  font-size: 1.35rem;
+}
+
+.placeholder-caption {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 34ch;
+}
+
+.slot-note {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--neon-yellow);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   1. HOME SECTION
+   ========================================================================== */
+.home-panel {
+  min-height: clamp(420px, 64vh, 600px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(11, 12, 18, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.home-hero {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 0;
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+  margin-top: 14px;
+  color: var(--neon-blue);
+  text-shadow:
+    0 0 14px rgba(255, 23, 68, 0.9),
+    0 0 32px rgba(255, 23, 68, 0.45);
+}
+
+.hero-tagline {
+  margin-top: 12px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--neon-yellow);
+}
+
+.hero-copy {
+  margin-top: 12px;
+  color: var(--text-muted);
+}
+
+.cta-row {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   2. CHARACTERS SECTION (Sketch: Tall Left Portrait + 3 Right Stacked Bars)
+   ========================================================================== */
+.character-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.media-slot {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+}
+
+.character-slot {
+  height: 100%;
+  min-height: 360px;
+  border: 1.5px solid rgba(0, 184, 255, 0.72);
+  box-shadow: 0 0 22px rgba(0, 184, 255, 0.16);
+}
+
+.slot-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slot-image-ferrari {
+  object-position: center 62%;
+}
+
+.slot-image-camaro {
+  object-position: 14% 58%;
+}
+
+.slot-image.is-hidden,
+.placeholder-box.is-hidden {
+  display: none;
+}
+
+.slot-overlay-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(5, 5, 9, 0.82);
+  border: 1px solid var(--neon-red);
+  color: var(--text-main);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+.badge-yellow-pill {
+  border-color: var(--neon-yellow);
+  color: var(--neon-yellow);
+}
+
+/* Styled Neon-Blue Character Placeholder Stage (Carley Mitchell) */
+.character-placeholder-stage {
+  position: relative;
+  height: 100%;
+  min-height: 360px;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(0, 184, 255, 0.24), transparent 62%),
+    linear-gradient(160deg, rgba(6, 18, 34, 0.94) 0%, rgba(7, 10, 18, 0.96) 100%);
+  box-shadow: inset 0 0 36px rgba(0, 184, 255, 0.16);
+}
+
+.character-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--neon-cyan);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.corner-tl {
+  top: 12px;
+  left: 12px;
+  border-width: 2px 0 0 2px;
+}
+
+.corner-tr {
+  top: 12px;
+  right: 12px;
+  border-width: 2px 2px 0 0;
+}
+
+.corner-bl {
+  bottom: 12px;
+  left: 12px;
+  border-width: 0 0 2px 2px;
+}
+
+.corner-br {
+  bottom: 12px;
+  right: 12px;
+  border-width: 0 2px 2px 0;
+}
+
+.character-emblem {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.7rem;
+  letter-spacing: 0.06em;
+  color: var(--neon-cyan);
+  background: rgba(0, 184, 255, 0.12);
+  border: 2px solid var(--neon-blue);
+  box-shadow:
+    0 0 22px rgba(0, 184, 255, 0.35),
+    inset 0 0 14px rgba(46, 242, 226, 0.2);
+  margin-bottom: 4px;
+}
+
+.character-display-name {
+  font-size: 1.45rem;
+  color: var(--text-main);
+  text-shadow: 0 0 14px rgba(0, 184, 255, 0.55);
+}
+
+.character-display-role {
+  font-size: 0.92rem;
+  color: var(--neon-cyan);
+  max-width: 26ch;
+}
+
+.character-display-note {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.character-placeholder {
+  height: 100%;
+  min-height: 360px;
+  border: 1.5px dashed rgba(0, 184, 255, 0.72);
+  box-shadow: inset 0 0 30px rgba(0, 184, 255, 0.14);
+}
+
+.character-info-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.info-bar {
+  background: var(--surface-card);
+  border: 1px solid rgba(0, 184, 255, 0.45);
+  border-left: 4px solid var(--neon-cyan);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+}
+
+.info-bar h2 {
+  font-size: 1.05rem;
+  color: var(--neon-cyan);
+  margin-bottom: 6px;
+}
+
+.info-bar p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   3. CARS SECTION (Sketch: 2 Stacked Rows — Left Image + 2 Right Info Bars)
+   ========================================================================== */
+.env-switcher {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cars-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.car-row {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) 1fr;
+  gap: 18px;
+  padding: 18px;
+  background: var(--surface-card-soft);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.car-row.accent-red {
+  border-color: rgba(255, 23, 68, 0.55);
+}
+
+.car-row.accent-yellow {
+  border-color: rgba(255, 230, 0, 0.48);
+}
+
+.car-media-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.car-slot {
+  flex: 1;
+  min-height: 205px;
+  aspect-ratio: 16 / 10;
+  border: 1.5px solid rgba(255, 23, 68, 0.65);
+}
+
+.car-row.accent-yellow .car-slot {
+  border-color: rgba(255, 230, 0, 0.6);
+}
+
+.car-model-viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 205px;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.08), rgba(8, 9, 15, 0.94));
+  --poster-color: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.car-model-viewer:active {
+  cursor: grabbing;
+}
+
+/* Small Play/Pause rotation button on the left side of each 3D viewer */
+.model-rotate-btn {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--neon-red);
+  background: rgba(8, 9, 15, 0.84);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 23, 68, 0.35);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.model-rotate-btn:hover {
+  background: rgba(255, 23, 68, 0.28);
+  box-shadow: 0 0 16px rgba(255, 23, 68, 0.55);
+}
+
+.model-rotate-btn-yellow {
+  border-color: var(--neon-yellow);
+  color: var(--neon-yellow);
+  box-shadow: 0 0 12px rgba(255, 230, 0, 0.3);
+}
+
+.model-rotate-btn-yellow:hover {
+  background: rgba(255, 230, 0, 0.2);
+  box-shadow: 0 0 16px rgba(255, 230, 0, 0.52);
+}
+
+.model-rotate-btn.is-playing {
+  background: var(--neon-yellow);
+  border-color: var(--neon-yellow);
+  color: #08080c;
+  box-shadow: 0 0 16px rgba(255, 230, 0, 0.55);
+}
+
+.rotate-btn-icon {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.car-info-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.car-info-box {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.car-row.accent-red .car-info-box {
+  border-left: 4px solid var(--neon-red);
+}
+
+.car-row.accent-yellow .car-info-box {
+  border-left: 4px solid var(--neon-yellow);
+}
+
+.car-info-box h2 {
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.car-info-box p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   4. STORYBOARD SECTION (Sketch: Centered 3x2 Grid of 6 Panels)
+   ========================================================================== */
+.storyboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.storyboard-panel {
+  appearance: none;
+  font: inherit;
+  color: var(--text-main);
+  text-align: left;
+  min-height: 145px;
+  padding: 16px;
+  border-radius: 12px;
+  background:
+    linear-gradient(160deg, rgba(122, 12, 36, 0.25), rgba(15, 18, 28, 0.95));
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.storyboard-panel:hover {
+  transform: translateY(-2px);
+  border-color: var(--neon-cyan);
+}
+
+.storyboard-panel.is-selected {
+  border-color: var(--neon-yellow);
+  box-shadow: 0 0 18px rgba(255, 230, 0, 0.28);
+}
+
+.panel-number {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--neon-yellow);
+  letter-spacing: 0.08em;
+}
+
+.panel-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.panel-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.storyboard-detail {
+  max-width: 860px;
+  margin: 20px auto 0;
+  padding: 18px 20px;
+  background: var(--surface-card);
+  border: 1px solid rgba(46, 242, 226, 0.45);
+  border-radius: var(--radius-card);
+}
+
+.detail-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--neon-cyan);
+  margin-bottom: 6px;
+}
+
+.storyboard-detail h2 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.storyboard-detail p {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   5. VIDEOS SECTION (Sketch: Centered 16:9 Player Frame with Play Button)
+   ========================================================================== */
+.video-stage {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.video-player-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-card);
+  border: 2px solid rgba(255, 23, 68, 0.7);
+  background:
+    radial-gradient(circle at center, rgba(122, 12, 36, 0.45), rgba(8, 9, 15, 0.96));
+  box-shadow: 0 0 26px rgba(255, 23, 68, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.video-player-frame.is-playing {
+  border-color: var(--neon-yellow);
+  background:
+    radial-gradient(circle at center, rgba(0, 184, 255, 0.28), rgba(8, 9, 15, 0.95));
+  box-shadow: 0 0 28px rgba(255, 230, 0, 0.28);
+}
+
+.video-screen-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+.play-button {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2px solid var(--neon-yellow);
+  background: rgba(255, 230, 0, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(255, 230, 0, 0.4);
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.play-button:hover {
+  transform: scale(1.06);
+  background: rgba(255, 230, 0, 0.28);
+}
+
+.play-triangle {
+  width: 0;
+  height: 0;
+  margin-left: 6px;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-left: 24px solid var(--neon-yellow);
+}
+
+.video-player-frame.is-playing .play-triangle {
+  width: 18px;
+  height: 22px;
+  margin-left: 0;
+  border: none;
+  border-left: 6px solid var(--neon-yellow);
+  border-right: 6px solid var(--neon-yellow);
+}
+
+.video-status-text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.video-meta {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.video-meta h2 {
+  font-size: 1.15rem;
+}
+
+.video-meta p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.video-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   6. VOTES SECTION (Sketch: 2 Horizontal Bars — Left Square + Right Tallies)
+   ========================================================================== */
+.votes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vote-row {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  background: var(--surface-card);
+  border-radius: var(--radius-card);
+  border: 1.5px solid var(--border-subtle);
+}
+
+.vote-row.accent-red {
+  border-color: rgba(255, 23, 68, 0.6);
+}
+
+.vote-row.accent-yellow {
+  border-color: rgba(255, 230, 0, 0.52);
+}
+
+/* Left square thumbnail / badge matching the sketch */
+.vote-square {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  border: 2px solid var(--neon-red);
+  background: rgba(122, 12, 36, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.vote-row.accent-yellow .vote-square {
+  border-color: var(--neon-yellow);
+  background: rgba(255, 230, 0, 0.14);
+  color: var(--neon-yellow);
+}
+
+.vote-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vote-header-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vote-header-line h2 {
+  font-size: 1.08rem;
+}
+
+.vote-stats {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--neon-yellow);
+}
+
+.tally-display {
+  font-family: Consolas, Monaco, monospace;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  color: var(--neon-cyan);
+  word-break: break-word;
+}
+
+.vote-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.vote-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.vote-row.accent-red .vote-bar-fill {
+  background: linear-gradient(90deg, var(--burgundy), var(--neon-red));
+}
+
+.vote-row.accent-yellow .vote-bar-fill {
+  background: linear-gradient(90deg, #ffae00, var(--neon-yellow));
+}
+
+.votes-feedback {
+  margin-top: 14px;
+  min-height: 22px;
+  font-size: 0.92rem;
+  color: var(--neon-cyan);
+}
+
+/* ==========================================================================
+   7. INSPIRATION SECTION
+   ========================================================================== */
+.inspiration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.inspiration-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inspiration-placeholder {
+  min-height: 120px;
+  border-color: rgba(0, 184, 255, 0.45);
+}
+
+.inspiration-card h2 {
+  font-size: 1.02rem;
+}
+
+.inspiration-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.palette-panel {
+  margin-top: 22px;
+  padding: 18px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+}
+
+.palette-heading {
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+.palette-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.swatch-color {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.swatch-black {
+  background: #050509;
+}
+
+.swatch-red {
+  background: var(--neon-red);
+}
+
+.swatch-burgundy {
+  background: var(--burgundy);
+}
+
+.swatch-yellow {
+  background: var(--neon-yellow);
+}
+
+.swatch-cyan {
+  background: var(--neon-cyan);
+}
+
+.swatch-name {
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.swatch-role {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  padding: 14px 4px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints — Tablet & iPhone
+   ========================================================================== */
+@media (max-width: 860px) {
+  .inspiration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .character-layout,
+  .car-row {
+    grid-template-columns: 1fr;
+  }
+
+  .character-slot,
+  .character-placeholder-stage {
+    min-height: 280px;
+  }
+
+  .palette-swatches {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .site-shell {
+    padding: 0 12px;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .main-nav {
+    display: none;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .main-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .nav-link {
+    width: 100%;
+    text-align: center;
+    padding: 10px 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+  }
+
+  .nav-link.is-active {
+    border-color: var(--neon-yellow);
+    background: rgba(255, 230, 0, 0.12);
+  }
+
+  body[data-theme="carley"] .nav-link.is-active {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 184, 255, 0.14);
+  }
+
+  .stage-panel {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+
+  .storyboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vote-row {
+    grid-template-columns: 60px 1fr;
+  }
+
+  .vote-square {
+    width: 58px;
+    height: 58px;
+    font-size: 0.95rem;
+  }
+
+  .vote-row .btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+/* Compact iPhone Portrait (e.g. iPhone SE / iPhone 13–16 portrait) */
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 1rem;
+  }
+
+  .storyboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-row .btn {
+    width: 100%;
+  }
+
+  .env-switcher {
+    width: 100%;
+  }
+
+  .env-switcher .btn {
+    flex: 1;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

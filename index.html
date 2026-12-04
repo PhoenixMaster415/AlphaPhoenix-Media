@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AlphaPhoenix Media</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Google model-viewer for interactive 3D GLB display (rotate & zoom) -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body data-theme="default">
+  <!-- Full-screen changing cinematic background slideshow layer -->
+  <div class="bg-stage" id="bg-stage" aria-hidden="true">
+    <div class="bg-slide bg-slide-default" data-bg-theme="default"></div>
+    <div class="bg-slide bg-slide-ferrari" data-bg-theme="ferrari"></div>
+    <div class="bg-slide bg-slide-camaro" data-bg-theme="camaro"></div>
+    <div class="bg-slide bg-slide-carley" data-bg-theme="carley"></div>
+  </div>
+
+  <div class="site-shell">
+    <!-- Top Header & 7-Section Navigation (matches hand-drawn sketches) -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#home" class="brand-link" data-section-link="home" aria-label="AlphaPhoenix Media Home">
+          <span class="brand-title">ALPHA PHOENIX</span>
+          <span class="brand-subtitle">MEDIA</span>
+        </a>
+
+        <!-- Mobile hamburger toggle for iPhone screens -->
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link is-active" data-section-link="home">Home</a></li>
+            <li><a href="#characters" class="nav-link" data-section-link="characters">Characters</a></li>
+            <li><a href="#cars" class="nav-link" data-section-link="cars">Cars</a></li>
+            <li><a href="#storyboard" class="nav-link" data-section-link="storyboard">Storyboard</a></li>
+            <li><a href="#videos" class="nav-link" data-section-link="videos">Videos</a></li>
+            <li><a href="#votes" class="nav-link" data-section-link="votes">Votes</a></li>
+            <li><a href="#inspiration" class="nav-link" data-section-link="inspiration">Inspiration</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Rounded Content Stage (consistent across all 7 sketch screens) -->
+    <main class="main-stage">
+
+      <!-- =========================================================
+           1. HOME SECTION (Sketch: Clean rounded hero over neon slideshow)
+           ========================================================= -->
+      <section id="home" class="page-section is-active" aria-labelledby="home-heading">
+        <div class="stage-panel home-panel">
+          <div class="home-hero">
+            <span class="eyebrow-badge">Advanced Multimedia Project</span>
+            <h1 id="home-heading" class="hero-title">AlphaPhoenix Media</h1>
+            <p class="hero-tagline" id="home-tagline">Cyberpunk Street Racing Interactive Showcase</p>
+            <p class="hero-copy" id="home-subtitle">
+              Where nighttime urban speed meets futuristic design. Explore Carley Mitchell, rival supercars,
+              storyboards, videos, and cast your vote.
+            </p>
+
+            <div class="cta-row">
+              <button type="button" class="btn btn-yellow" data-section-link="characters">Meet Carley</button>
+              <button type="button" class="btn btn-red" data-section-link="cars">Explore Cars</button>
+              <button type="button" class="btn btn-cyan" data-section-link="votes">Vote Now</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. CHARACTERS SECTION (Sketch: Tall left box + 3 right bars)
+           ========================================================= -->
+      <section id="characters" class="page-section" aria-labelledby="characters-heading" hidden>
+        <div class="stage-panel theme-carley">
+          <div class="section-header">
+            <span class="eyebrow-badge badge-blue">Neon Blue Character Spotlight</span>
+            <h1 id="characters-heading" class="section-title">Characters</h1>
+          </div>
+
+          <div class="character-layout">
+            <!-- Left Tall Visual Frame: Carley Mitchell Styled Character Display Area -->
+            <div class="character-visual">
+              <div class="media-slot character-slot" id="carley-viewer-slot">
+                <div class="character-placeholder-stage">
+                  <span class="character-corner corner-tl" aria-hidden="true"></span>
+                  <span class="character-corner corner-tr" aria-hidden="true"></span>
+                  <span class="character-corner corner-bl" aria-hidden="true"></span>
+                  <span class="character-corner corner-br" aria-hidden="true"></span>
+
+                  <div class="character-emblem" aria-hidden="true">CM</div>
+                  <span class="placeholder-tag tag-blue">Character Spotlight</span>
+                  <h2 class="character-display-name" id="character-name">Carley Mitchell</h2>
+                  <p class="character-display-role" id="character-role">Original Character &mdash; Central Protagonist</p>
+                  <p class="character-display-note">Visual Display Area</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: 3 Stacked Info Bars (matches sketch) -->
+            <div class="character-info-stack" id="character-info-stack">
+              <article class="info-bar" data-info-index="0">
+                <h2>Identity &amp; Role</h2>
+                <p>Carley Mitchell is the central character of AlphaPhoenix Media&mdash;a sharp, fearless strategist navigating the neon-lit street racing underground.</p>
+              </article>
+              <article class="info-bar" data-info-index="1">
+                <h2>Signature Style &amp; Energy</h2>
+                <p>Defined by electric neon blue accents and high-tech precision, Carley brings focus, composure, and futuristic edge to every midnight showdown.</p>
+              </article>
+              <article class="info-bar" data-info-index="2">
+                <h2>Story Connection</h2>
+                <p>Caught at the center of the rivalry between precision engineering and raw muscle, Carley drives the narrative across the city bridge and downtown circuits.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. CARS SECTION (Sketch: 2 stacked rows, each left box + 2 right bars)
+           ========================================================= -->
+      <section id="cars" class="page-section" aria-labelledby="cars-heading" hidden>
+        <div class="stage-panel">
+          <div class="section-header section-header-row">
+            <div>
+              <span class="eyebrow-badge badge-red">Rival Showcase</span>
+              <h1 id="cars-heading" class="section-title">Cars</h1>
+            </div>
+
+            <!-- Changing neon environment background controls -->
+            <div class="env-switcher" role="group" aria-label="Car Neon Background Switcher">
+              <button type="button" class="btn btn-small btn-red is-selected" data-car-env="ferrari">
+                Ferrari Neon BG
+              </button>
+              <button type="button" class="btn btn-small btn-yellow" data-car-env="camaro">
+                Camaro Neon BG
+              </button>
+            </div>
+          </div>
+
+          <div class="cars-stack" id="cars-stack">
+            <!-- Assigned Spot 1: 2011 Ferrari 458 Italia -->
+            <article class="car-row accent-red" id="car-ferrari" data-car-id="ferrari">
+              <div class="car-media-col">
+                <div class="media-slot car-slot" id="ferrari-viewer-slot" data-model-slot="ferrari">
+                  <model-viewer
+                    id="ferrari-model-viewer"
+                    class="car-model-viewer"
+                    src="assets/models/ferrari-458.glb"
+                    poster="assets/images/ferrari-stager-render.png"
+                    alt="Interactive 3D model of the 2011 Ferrari 458 Italia"
+                    camera-controls
+                    touch-action="none"
+                    rotation-per-second="15deg"
+                    auto-rotate-delay="400"
+                    min-camera-orbit="auto 0deg auto"
+                    max-camera-orbit="auto 165deg auto"
+                    min-field-of-view="12deg"
+                    max-field-of-view="65deg"
+                    interaction-prompt="none"
+                    shadow-intensity="1"
+                    exposure="1.05"
+                    environment-image="neutral"
+                    loading="lazy"
+                  ></model-viewer>
+                  <button
+                    type="button"
+                    class="model-rotate-btn"
+                    data-rotate-toggle="ferrari-model-viewer"
+                    aria-pressed="false"
+                    aria-label="Play 2011 Ferrari 458 Italia rotation"
+                  >
+                    <span class="rotate-btn-icon" aria-hidden="true">&#9654;</span>
+                    <span class="rotate-btn-text">Play</span>
+                  </button>
+                  <span class="slot-overlay-badge">360&deg; 3D &bull; Drag &amp; Zoom</span>
+                </div>
+              </div>
+
+              <div class="car-info-col">
+                <div class="car-info-box" data-car-detail="0">
+                  <h2>2011 Ferrari 458 Italia &mdash; Speed &amp; Passion</h2>
+                  <p>Mid-engine Italian supercar built for razor-sharp cornering, high-revving intensity, and aerodynamic dominance under neon streetlights.</p>
+                </div>
+                <div class="car-info-box" data-car-detail="1">
+                  <h2>Key Highlights</h2>
+                  <p>V8 Naturally Aspirated &bull; Lightweight Chassis &bull; Signature Neon Red &amp; Burgundy Aura</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Assigned Spot 2: 2011 Chevrolet Camaro SS -->
+            <article class="car-row accent-yellow" id="car-camaro" data-car-id="camaro">
+              <div class="car-media-col">
+                <div class="media-slot car-slot" id="camaro-viewer-slot" data-model-slot="camaro">
+                  <model-viewer
+                    id="camaro-model-viewer"
+                    class="car-model-viewer"
+                    src="assets/models/yellow-camaro.glb"
+                    poster="assets/images/camaro-ferrari-stager-render.png"
+                    alt="Interactive 3D model of the 2011 Chevrolet Camaro SS"
+                    camera-controls
+                    touch-action="none"
+                    rotation-per-second="15deg"
+                    auto-rotate-delay="400"
+                    min-camera-orbit="auto 0deg auto"
+                    max-camera-orbit="auto 165deg auto"
+                    min-field-of-view="12deg"
+                    max-field-of-view="65deg"
+                    interaction-prompt="none"
+                    shadow-intensity="1"
+                    exposure="1.05"
+                    environment-image="neutral"
+                    loading="lazy"
+                  ></model-viewer>
+                  <button
+                    type="button"
+                    class="model-rotate-btn model-rotate-btn-yellow"
+                    data-rotate-toggle="camaro-model-viewer"
+                    aria-pressed="false"
+                    aria-label="Play 2011 Chevrolet Camaro SS rotation"
+                  >
+                    <span class="rotate-btn-icon" aria-hidden="true">&#9654;</span>
+                    <span class="rotate-btn-text">Play</span>
+                  </button>
+                  <span class="slot-overlay-badge badge-yellow-pill">360&deg; 3D &bull; Drag &amp; Zoom</span>
+                </div>
+              </div>
+
+              <div class="car-info-col">
+                <div class="car-info-box" data-car-detail="0">
+                  <h2>2011 Chevrolet Camaro SS &mdash; Strength &amp; Power</h2>
+                  <p>Aggressive American muscle built for raw torque, straight-line acceleration, and unmistakable presence on the midnight asphalt.</p>
+                </div>
+                <div class="car-info-box" data-car-detail="1">
+                  <h2>Key Highlights</h2>
+                  <p>6.2L V8 Muscle &bull; Heavy Torque Launch &bull; Signature Neon Yellow &amp; Cyan Aura</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. STORYBOARD SECTION (Sketch: Centered 3x2 grid of 6 panels)
+           ========================================================= -->
+      <section id="storyboard" class="page-section" aria-labelledby="storyboard-heading" hidden>
+        <div class="stage-panel">
+          <div class="section-header">
+            <span class="eyebrow-badge">Visual Sequence</span>
+            <h1 id="storyboard-heading" class="section-title">Storyboard</h1>
+            <p class="section-intro">Select any of the six storyboard panels to inspect the scene direction.</p>
+          </div>
+
+          <div class="storyboard-grid" id="storyboard-grid">
+            <!-- 6 Panels populated from data/site-data.json by js/script.js -->
+          </div>
+
+          <div class="storyboard-detail" id="storyboard-detail" aria-live="polite">
+            <span class="detail-badge" id="sb-detail-scene">Panel 01</span>
+            <h2 id="sb-detail-title">Midnight City Opening</h2>
+            <p id="sb-detail-desc">
+              Wide establishing shot of the rain-slicked urban skyline and glowing neon reflections along the downtown bridge.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. VIDEOS SECTION (Sketch: Centered video player with play icon)
+           ========================================================= -->
+      <section id="videos" class="page-section" aria-labelledby="videos-heading" hidden>
+        <div class="stage-panel">
+          <div class="section-header">
+            <span class="eyebrow-badge badge-red">Motion Showcase</span>
+            <h1 id="videos-heading" class="section-title">Videos</h1>
+          </div>
+
+          <div class="video-stage">
+            <!-- Replace this placeholder box with a <video> or YouTube <iframe> when ready -->
+            <div class="video-player-frame" id="video-player-frame">
+              <div class="video-screen-overlay">
+                <button
+                  type="button"
+                  class="play-button"
+                  id="video-play-btn"
+                  aria-label="Play video preview"
+                >
+                  <span class="play-triangle" aria-hidden="true"></span>
+                </button>
+                <p class="video-status-text" id="video-status-text">Ready to Preview &mdash; Placeholder Video Player</p>
+              </div>
+            </div>
+
+            <div class="video-meta">
+              <h2 id="video-title">AlphaPhoenix Media &mdash; Concept Teaser</h2>
+              <p id="video-caption">
+                Placeholder preview for your main AlphaPhoenix Media video showcase. Replace with your MP4 file or YouTube embed when ready.
+              </p>
+              <div class="video-selector" id="video-selector">
+                <!-- Clip buttons populated from data/site-data.json by js/script.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. VOTES SECTION (Sketch: 2 horizontal rows, square box + tally)
+           ========================================================= -->
+      <section id="votes" class="page-section" aria-labelledby="votes-heading" hidden>
+        <div class="stage-panel">
+          <div class="section-header section-header-row">
+            <div>
+              <span class="eyebrow-badge badge-yellow">Fan Showdown</span>
+              <h1 id="votes-heading" class="section-title">Votes</h1>
+              <p class="section-intro">Choose your favorite rival vehicle. Votes are saved locally in your browser.</p>
+            </div>
+            <button type="button" class="btn btn-small btn-outline" id="reset-votes-btn">Reset Votes</button>
+          </div>
+
+          <div class="votes-list" id="votes-list">
+            <!-- 2 Voting Rows populated from data/site-data.json by js/script.js -->
+          </div>
+
+          <p class="votes-feedback" id="votes-feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. INSPIRATION SECTION (Sketch: Large rounded showcase container)
+           ========================================================= -->
+      <section id="inspiration" class="page-section" aria-labelledby="inspiration-heading" hidden>
+        <div class="stage-panel">
+          <div class="section-header">
+            <span class="eyebrow-badge badge-blue">Visual Design System</span>
+            <h1 id="inspiration-heading" class="section-title">Inspiration</h1>
+            <p class="section-intro">
+              Creative pillars, reference placeholders, and the cyberpunk color palette guiding AlphaPhoenix Media.
+            </p>
+          </div>
+
+          <div class="inspiration-grid" id="inspiration-grid">
+            <!-- Populated from data/site-data.json by js/script.js -->
+          </div>
+
+          <!-- Visual Design System Color Palette Swatches -->
+          <div class="palette-panel">
+            <h2 class="palette-heading">Project Color Palette</h2>
+            <div class="palette-swatches">
+              <div class="swatch">
+                <span class="swatch-color swatch-black"></span>
+                <span class="swatch-name">Black</span>
+                <span class="swatch-role">Primary Base</span>
+              </div>
+              <div class="swatch">
+                <span class="swatch-color swatch-red"></span>
+                <span class="swatch-name">Neon Red</span>
+                <span class="swatch-role">Speed &amp; Passion</span>
+              </div>
+              <div class="swatch">
+                <span class="swatch-color swatch-burgundy"></span>
+                <span class="swatch-name">Burgundy</span>
+                <span class="swatch-role">Depth &amp; Competition</span>
+              </div>
+              <div class="swatch">
+                <span class="swatch-color swatch-yellow"></span>
+                <span class="swatch-name">Neon Yellow</span>
+                <span class="swatch-role">Key Buttons</span>
+              </div>
+              <div class="swatch">
+                <span class="swatch-color swatch-cyan"></span>
+                <span class="swatch-name">Neon Blue / Cyan</span>
+                <span class="swatch-role">Carley &amp; Tech UI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; AlphaPhoenix Media &bull; Responsive Prototype</p>
+    </footer>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

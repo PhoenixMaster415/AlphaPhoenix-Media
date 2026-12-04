@@ -1,0 +1,150 @@
+{
+  "brand": {
+    "name": "AlphaPhoenix Media",
+    "tagline": "Cyberpunk Street Racing Interactive Showcase",
+    "subtitle": "Where nighttime urban speed meets futuristic design. Explore Carley Mitchell, rival supercars, storyboards, videos, and cast your vote."
+  },
+  "character": {
+    "name": "Carley Mitchell",
+    "role": "Original Character — Central Protagonist",
+    "infoBlocks": [
+      {
+        "title": "Identity & Role",
+        "text": "Carley Mitchell is the central character of AlphaPhoenix Media—a sharp, fearless strategist navigating the neon-lit street racing underground."
+      },
+      {
+        "title": "Signature Style & Energy",
+        "text": "Defined by electric neon blue accents and high-tech precision, Carley brings focus, composure, and futuristic edge to every midnight showdown."
+      },
+      {
+        "title": "Story Connection",
+        "text": "Caught at the center of the rivalry between precision engineering and raw muscle, Carley drives the narrative across the city bridge and downtown circuits."
+      }
+    ]
+  },
+  "cars": [
+    {
+      "id": "ferrari",
+      "name": "2011 Ferrari 458 Italia",
+      "theme": "Speed, Precision & Passion",
+      "accent": "red",
+      "model": "assets/models/ferrari-458.glb",
+      "image": "assets/images/ferrari-stager-render.png",
+      "imageAlt": "Interactive 3D model of the 2011 Ferrari 458 Italia",
+      "environment": "ferrari",
+      "environmentLabel": "Ferrari Neon Environment",
+      "placeholderLabel": "2011 Ferrari 458 Italia — Preview Placeholder (3D Model Slot Reserved)",
+      "details": [
+        {
+          "title": "2011 Ferrari 458 Italia — Speed & Passion",
+          "text": "Mid-engine Italian supercar built for razor-sharp cornering, high-revving intensity, and aerodynamic dominance under neon streetlights."
+        },
+        {
+          "title": "Key Highlights",
+          "text": "V8 Naturally Aspirated • Lightweight Chassis • Signature Neon Red & Burgundy Aura"
+        }
+      ]
+    },
+    {
+      "id": "camaro",
+      "name": "2011 Chevrolet Camaro SS",
+      "theme": "Brute Strength & Power",
+      "accent": "yellow",
+      "model": "assets/models/yellow-camaro.glb",
+      "image": "assets/images/camaro-ferrari-stager-render.png",
+      "imageAlt": "Interactive 3D model of the 2011 Chevrolet Camaro SS",
+      "environment": "camaro",
+      "environmentLabel": "Camaro Neon Environment",
+      "placeholderLabel": "2011 Chevrolet Camaro SS — Preview Placeholder (3D Model Slot Reserved)",
+      "details": [
+        {
+          "title": "2011 Chevrolet Camaro SS — Strength & Power",
+          "text": "Aggressive American muscle built for raw torque, straight-line acceleration, and unmistakable presence on the midnight asphalt."
+        },
+        {
+          "title": "Key Highlights",
+          "text": "6.2L V8 Muscle • Heavy Torque Launch • Signature Neon Yellow & Cyan Aura"
+        }
+      ]
+    }
+  ],
+  "storyboard": [
+    {
+      "scene": "Panel 01",
+      "title": "Midnight City Opening",
+      "description": "Wide establishing shot of the rain-slicked urban skyline and glowing neon reflections along the downtown bridge."
+    },
+    {
+      "scene": "Panel 02",
+      "title": "Carley Mitchell Enters",
+      "description": "Close-up introduction of Carley Mitchell illuminated by electric blue neon signs before the race begins."
+    },
+    {
+      "scene": "Panel 03",
+      "title": "Ferrari 458 Italia Reveal",
+      "description": "Low-angle tracking shot showcasing the red Ferrari 458 Italia pulling up to the starting line."
+    },
+    {
+      "scene": "Panel 04",
+      "title": "Camaro SS Roll-In",
+      "description": "Engine roar and headlight flare as the 2011 Chevrolet Camaro SS locks into position beside its rival."
+    },
+    {
+      "scene": "Panel 05",
+      "title": "Bridge Showdown",
+      "description": "High-speed side-by-side sprint across the nighttime city bridge with streaking red, yellow, and cyan light trails."
+    },
+    {
+      "scene": "Panel 06",
+      "title": "Finish Line & Fan Vote",
+      "description": "Dramatic photo-finish freeze frame inviting viewers to inspect the rivals and vote for their winning machine."
+    }
+  ],
+  "videos": [
+    {
+      "id": "teaser",
+      "title": "AlphaPhoenix Media — Concept Teaser",
+      "duration": "01:30",
+      "caption": "Placeholder preview for your main AlphaPhoenix Media video showcase. Replace with your MP4 file or YouTube embed when ready."
+    },
+    {
+      "id": "rivalry",
+      "title": "Speed vs. Power — Reference Clip",
+      "duration": "02:15",
+      "caption": "Reference slot for street-racing action footage and camera pacing inspiration from your Visual Design System."
+    }
+  ],
+  "votes": [
+    {
+      "id": "ferrari",
+      "name": "2011 Ferrari 458 Italia",
+      "tagline": "Speed, Precision & Passion",
+      "accent": "red",
+      "count": 10
+    },
+    {
+      "id": "camaro",
+      "name": "2011 Chevrolet Camaro SS",
+      "tagline": "Brute Strength & Power",
+      "accent": "yellow",
+      "count": 7
+    }
+  ],
+  "inspiration": [
+    {
+      "title": "Nighttime Urban Racing",
+      "tag": "Environment",
+      "text": "Inspired by wet city streets, illuminated bridges, and glowing skyline reflections that create a cinematic midnight atmosphere."
+    },
+    {
+      "title": "Cyberpunk Color Identity",
+      "tag": "Visual System",
+      "text": "Black grounds the interface while neon red and burgundy express racing passion, neon cyan/blue represents Carley, and neon yellow spotlights key actions."
+    },
+    {
+      "title": "Ferrari vs. Camaro Rivalry",
+      "tag": "Concept",
+      "text": "Contrasting European precision (2011 Ferrari 458 Italia) against American muscle (2011 Chevrolet Camaro SS) gives every page energy and tension."
+    }
+  ]
+}
